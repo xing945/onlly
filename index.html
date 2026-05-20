@@ -265,6 +265,37 @@
         margin-bottom: 20px;
         opacity: 0.9;
     }
+
+    #music-toggle {
+        position: fixed;
+        right: 10px;
+        top: 20px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff7ab7, #ff99cc);
+        color: white;
+        border: none;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255, 122, 183, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: all 0.3s ease;
+        outline: none;
+        opacity: 0.8;
+    }
+    #music-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(255, 122, 183, 0.6);
+    }
+    /* 按下效果 */
+    #music-toggle:active {
+        transform: scale(0.95);
+    }
     
     @keyframes glow {
         0% { text-shadow: 0 4px 20px rgba(255, 122, 183, 0.7), 0 0 20px rgba(255, 122, 183, 0.4); }
@@ -275,6 +306,9 @@
 
 <body>
     <canvas id="canvas" ></canvas>
+    <button id="music-toggle" onclick="toggleSound()">
+        ▶️
+    </button>
     <div id="heart3D">
         <div id="cube">
             <!--顺序：上、下、左、右、前、后-->
@@ -330,7 +364,7 @@
                 bgMusic.play() //没有就播放
             }
         }
-        setInterval('toggleSound()', 1)
+        setInterval('toggleSound()', 1000)
 
     </script>
     <script type="text/javascript">
